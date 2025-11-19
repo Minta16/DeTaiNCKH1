@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng thông tin sinh viên</title>
+
+    <style>
+        /* --- Cài đặt chung --- */
+        :root {
+            --primary-blue: #004a99;
+            --light-gray-bg: #f4f7fa;
+            --border-color: #e0e0e0;
+            --text-dark: #333;
+            --text-light: #666;
+            --text-white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--light-gray-bg);
+            font-size: 14px;
+        }
+
+        /* --- Header --- */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--primary-blue);
+            color: var(--text-white);
+            padding: 10px 20px;
+            height: 60px;
+        }
+
+        .header-logo { display: flex; align-items: center; }
+        .header-logo img { width: 40px; height: 40px; margin-right: 10px; }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-avatar {
+            width: 35px;
+            height: 35px;
+            background-color: #ccc;
+            border-radius: 50%;
+        }
+
+        .nav-icon { font-size: 1.5rem; cursor: pointer; position: relative; }
+
+        .nav-icon .badge {
+            position: absolute; top: -5px; right: -10px;
+            background: red; color: #fff; border-radius: 50%;
+            padding: 2px 6px; font-size: .7rem;
+        }
+
+        /* --- Container --- */
+        .app-container { display: flex; min-height: calc(100vh - 60px); }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 20px 10px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-profile {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-avatar {
+            width: 40px; height: 40px;
+            background: #ccc; border-radius: 50%; margin-right: 10px;
+        }
+
+        .sidebar-nav ul { list-style: none; }
+        .sidebar-nav li a {
+            display: flex; align-items: center;
+            gap: 10px; padding: 12px 15px;
+            color: #fff; text-decoration: none;
+            border-radius: 6px; margin-bottom: 5px;
+        }
+
+        .sidebar-nav li a:hover, 
+        .sidebar-nav li a.active { background: rgba(255,255,255,0.1); }
+
+        /* --- Nội dung chính --- */
+        .main-content {
+            flex-grow: 1;
+            padding: 25px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .content-left { flex: 1; max-width: 400px; }
+        .content-right { flex: 2; }
+
+        .profile-card,
+        .info-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .profile-card { text-align: center; padding: 30px 20px; }
+        .profile-avatar-large {
+            width: 120px; height: 120px;
+            background: #ccc; border-radius: 50%;
+            margin: 0 auto 15px; border: 4px solid #eee;
+        }
+
+        .info-card-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-card-body { padding: 20px; }
+
+        .info-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .info-list li:last-child { border-bottom: none; }
+
+        .update-button {
+            width: 100%; padding: 12px;
+            background: var(--primary-blue);
+            color: #fff; border: none; border-radius: 6px;
+            margin-top: 10px; cursor: pointer;
+        }
+
+        /* --- Dropdown language --- */
+        .nav-item { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute; top: 130%; right: 0;
+            background: #fff; min-width: 160px;
+            border-radius: 6px; border: 1px solid #ccc;
+            overflow: hidden;
+            z-index: 999;
+        }
+        .dropdown-menu.show { display: block; }
+        .dropdown-item {
+            padding: 10px 15px; display: flex; gap: 10px;
+            color: #333; text-decoration: none;
+        }
+        .dropdown-item:hover { background: #f5f5f5; }
+        .dropdown-item.active { background: var(--primary-blue); color: #fff; }
+
+        /* ---------------------------------------------------------------- */
+        /*                      ⭐ RESPONSIVE CHO MOBILE ⭐                  */
+        /* ---------------------------------------------------------------- */
+
+        @media (max-width: 768px) {
+
+            .app-header {
+                padding: 10px;
+            }
+
+            .header-logo img { width: 32px; height: 32px; }
+            .header-logo h1 {
+                font-size: 1rem;
+            }
+
+            .app-container {
+                flex-direction: column;
+            }
+
+            /* Sidebar thu gọn trên mobile */
+            .sidebar {
+                width: 100%;
+                position: relative;
+                padding: 15px;
+            }
+
+            /* Ẩn menu, chỉ để PROFILE + mục chính */
+            .sidebar-nav {
+                display: none;
+            }
+
+            .sidebar.open .sidebar-nav {
+                display: block;
+            }
+
+            /* Main content xuống dưới */
+            .main-content {
+                flex-direction: column;
+            }
+
+            .content-left,
+            .content-right {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .profile-avatar-large {
+                width: 90px;
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <div class="header-logo">
+        <img src="./img/Logo VHU (1000x1000, file png không nền).png">
+        <h1>TRƯỜNG ĐẠI HỌC VĂN HIẾN</h1>
+    </div>
+
+    <nav class="header-nav">
+        <div class="nav-item">
+            <span class="nav-icon" id="lang-toggle">VN</span>
+
+            <div class="dropdown-menu" id="lang-dropdown">
+                <a href="#" class="dropdown-item active"><span class="flag-icon">VN</span>Tiếng Việt</a>
+                <a href="#" class="dropdown-item"><span class="flag-icon">EN</span>English</a>
+            </div>
+        </div>
+
+        <span class="nav-icon">🔔 <span class="badge">19</span></span>
+        <div class="nav-avatar"></div>
+    </nav>
+</header>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-profile">
+            <div class="sidebar-avatar"></div>
+            <div class="sidebar-profile-info">
+                <h3>Lê Hoàng Thiện Nhân</h3>
+                <p>Sinh viên: 231A010521</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#" class="active">Trang cá nhân</a></li>
+                <li><a href="#">Thông tin cá nhân</a></li>
+                <li><a href="#">Thông báo</a></li>
+                <li style="padding: 10px; font-weight: bold; opacity: .7;">TRA CỨU THÔNG TIN</li>
+                <li><a href="#">Chương trình đào tạo</a></li>
+                <li><a href="#">Lịch học</a></li>
+                <li><a href="#">Lịch thi</a></li>
+                <li><a href="#">Quyết định sinh viên</a></li>
+                <li><a href="#">Chuyên cần</a></li>
+                <li><a href="#">Kết quả rèn luyện</a></li>
+                <li><a href="#">Kết quả học tập</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+        <div class="content-left">
+            <div class="profile-card">
+                <div class="profile-avatar-large"></div>
+                <h2>Lê Hoàng Thiện Nhân</h2>
+                <a href="#" class="remove-pic">Remove Picture</a>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-header"><h3>Thông tin sinh viên</h3></div>
+                <div class="info-card-body">
+                    <ul class="info-list">
+                        <li><span class="label">Mã sinh viên</span><span class="value">231A010521</span></li>
+                        <li><span class="label">Họ tên</span><span class="value">Lê Hoàng Thiện Nhân</span></li>
+                        <li><span class="label">Giới tính</span><span class="value">Nam</span></li>
+                        <li><span class="label">CMND/CCCD</span><span class="value">080205008620</span></li>
+                        <li><span class="label">Lớp sinh viên</span><span class="value">231A2903</span></li>
+                    </ul>
+                    <button class="update-button">Cập nhật thông tin cá nhân</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-right">
+            <div class="info-card">
+                <div class="info-card-header"><h3>Thông tin liên lạc</h3></div>
+                <div class="info-card-body">
+                    <ul class="info-list">
+                        <li><span class="label">Dân tộc</span><span class="value">Kinh</span></li>
+                        <li><span class="label">Tôn giáo</span><span class="value">Không</span></li>
+                        <li><span class="label">Quốc gia</span><span class="value">Việt Nam</span></li>
+                        <li><span class="label">Tỉnh, Thành phố</span><span class="value">Tây Ninh</span></li>
+                        <li><span class="label">Phường xã</span><span class="value">Mỹ Hạnh</span></li>
+                        <li><span class="label">Di động</span><span class="value">0942003937</span></li>
+                        <li><span class="label">Email trường</span><span class="value">NHAN231A010521@st.vhu.edu.vn</span></li>
+                        <li><span class="label">Email cá nhân</span><span class="value">thiennhan09420@gmail.com</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    // Toggle Language Dropdown
+    const langToggle = document.getElementById("lang-toggle");
+    const langDropdown = document.getElementById("lang-dropdown");
+
+    langToggle.onclick = (e) => {
+        e.stopPropagation();
+        langDropdown.classList.toggle("show");
+    };
+
+    window.onclick = () => langDropdown.classList.remove("show");
+</script>
+
+</body>
+</html>

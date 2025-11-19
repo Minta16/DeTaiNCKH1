@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin sinh viên - VHU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    height: 70px;
+    background: #01377a;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 45px;
+    margin-right: 10px;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.flag {
+    width: 26px;
+    margin-right: 15px;
+}
+
+.notification {
+    background: red;
+    padding: 4px 7px;
+    border-radius: 50%;
+    margin-right: 20px;
+}
+
+.user-icon {
+    width: 38px;
+    height: 38px;
+    background: #cfd3d8;
+    border-radius: 50%;
+}
+
+/* CONTAINER LAYOUT */
+.container {
+    display: flex;
+    margin-top: 70px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: #ffffff;
+    height: 100vh;
+    padding: 20px;
+    border-right: 1px solid #dcdcdc;
+    position: fixed;
+    top: 70px;
+    left: 0;
+}
+
+.profile-box {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 70px;
+    height: 70px;
+    background: #cfd3d8;
+    border-radius: 50%;
+    margin: auto;
+}
+
+.profile-box h3 {
+    margin-top: 10px;
+}
+
+.menu {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.menu li {
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+.menu h4 {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #777;
+}
+
+/* MAIN CONTENT */
+.content {
+    margin-left: 260px;
+    padding: 30px;
+    width: calc(100% - 260px);
+}
+
+.section-title {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.info-container {
+    display: flex;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.info-left {
+    width: 35%;
+    text-align: center;
+}
+
+.big-avatar {
+    width: 140px;
+    height: 140px;
+    background: #cfd3d8;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+.remove-pic {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.info-right {
+    width: 65%;
+    padding-left: 25px;
+}
+
+.info-right h3,
+.student-info h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.info-table .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.row span {
+    font-weight: bold;
+    color: #333;
+}
+
+/* STUDENT INFO */
+.student-info {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+    </style>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <img src="https://portal.vhu.edu.vn/assets/logo.png" class="logo">
+            <span class="title">TRƯỜNG ĐẠI HỌC VĂN HIẾN</span>
+        </div>
+
+        <div class="header-right">
+            <img src="https://cdn-icons-png.flaticon.com/512/197/197473.png" class="flag">
+            <span class="notification">21</span>
+            <div class="user-icon"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="profile-box">
+                <div class="avatar"></div>
+                <h3>Lê Hoàng Thiện Nhân</h3>
+                <p>Sinh viên - 231A010521</p>
+            </div>
+
+            <ul class="menu">
+                <li><span>Thông tin cá nhân</span></li>
+                <li><span>Thông báo</span></li>
+
+                <h4>Tra cứu thông tin</h4>
+                <li>Chương trình đào tạo</li>
+                <li>Lịch học</li>
+                <li>Lịch thi</li>
+                <li>Quyết định sinh viên</li>
+                <li>Chuyển cận</li>
+                <li>Kết quả rèn luyện</li>
+                <li>Kết quả học tập</li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <h2 class="section-title">THÔNG TIN SINH VIÊN</h2>
+
+            <div class="info-container">
+
+                <!-- AVATAR + NAME -->
+                <div class="info-left">
+                    <div class="big-avatar"></div>
+                    <h3>Lê Hoàng Thiện Nhân</h3>
+                    <a href="#" class="remove-pic">Remove Picture</a>
+                </div>
+
+                <!-- CONTACT INFO -->
+                <div class="info-right">
+                    <h3>Thông tin liên lạc</h3>
+
+                    <div class="info-table">
+                        <div class="row"><span>Dân tộc</span><p>Kinh</p></div>
+                        <div class="row"><span>Tôn giáo</span><p>Không</p></div>
+                        <div class="row"><span>Quốc gia</span><p>Việt Nam</p></div>
+                        <div class="row"><span>Tỉnh thành</span><p>Tỉnh Tây Ninh</p></div>
+                        <div class="row"><span>Phường/xã</span><p>27976N</p></div>
+                        <div class="row"><span>Di động</span><p>0942003937</p></div>
+                        <div class="row"><span>Email cá nhân</span><p>NHAN231A010521@st.vhu.edu.vn</p></div>
+                        <div class="row"><span>Email trường</span><p>thiennhan09420@gmail.com</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STUDENT INFO -->
+            <div class="student-info">
+                <h3>Thông tin sinh viên</h3>
+
+                <div class="info-table">
+                    <div class="row"><span>Mã sinh viên</span><p>231A010521</p></div>
+                    <div class="row"><span>Họ tên</span><p>Lê Hoàng Thiện Nhân</p></div>
+                    <div class="row"><span>Giới tính</span><p>Nam</p></div>
+                    <div class="row"><span>CMND/CCCD</span><p>080205008620</p></div>
+                    <div class="row"><span>Lớp sinh viên</span><p>231A2903</p></div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

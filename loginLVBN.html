@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng thông tin sinh viên</title>
+    <style>
+        /* --- Cài đặt chung --- */
+        :root {
+            --primary-blue: #004a99;
+            --light-gray-bg: #f4f7fa;
+            --border-color: #e0e0e0;
+            --text-dark: #333;
+            --text-light: #666;
+            --text-white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--light-gray-bg);
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        /* --- Header (Thanh trên cùng) --- */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--primary-blue);
+            color: var(--text-white);
+            padding: 10px 20px;
+            height: 60px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background-color: #fff;
+            border-radius: 50%;
+            margin-right: 10px;
+            /* Thay thế bằng thẻ <img> */
+        }
+
+        .header-logo h1 {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icon {
+            /* Đây là placeholder cho các icon */
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .nav-icon .badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .nav-avatar {
+            width: 35px;
+            height: 35px;
+            background-color: #ccc;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* --- Container chính --- */
+        .app-container {
+            display: flex;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* --- Sidebar (Menu bên trái) --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--primary-blue);
+            color: var(--text-white);
+            padding: 20px 10px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-profile {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .sidebar-profile-info h3 {
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .sidebar-profile-info p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            color: var(--text-white);
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .sidebar-nav li a:hover,
+        .sidebar-nav li a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-nav .nav-icon-placeholder {
+            width: 20px;
+            display: inline-block;
+            text-align: center;
+            /* Thay thế [i] bằng thẻ icon thực tế */
+        }
+
+        /* --- Nội dung chính --- */
+        .main-content {
+            flex-grow: 1;
+            padding: 25px;
+            display: flex;
+            gap: 25px;
+        }
+
+        /* --- Cột bên trái của nội dung chính --- */
+        .content-left {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .profile-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 25px;
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            border: 4px solid #f0f0f0;
+        }
+
+        .profile-card h2 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .profile-card .remove-pic {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* --- Thẻ thông tin --- */
+        .info-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+        
+        .info-card-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-card-header h3 {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .info-card-body {
+            padding: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list .label {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .info-list .value {
+            font-weight: 500;
+            color: var(--text-dark);
+            text-align: right;
+        }
+
+        .update-button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-blue);
+            color: var(--text-white);
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .update-button:hover {
+            background-color: #003366;
+        }
+
+        /* --- Cột bên phải của nội dung chính --- */
+        .content-right {
+            flex: 2;
+        }
+        .header-logo img{
+            width: 40px;
+            height: 40px;
+        }
+        /* --- CSS cho Dropdown --- */
+
+/* Thêm vào cuối thẻ <style> */
+
+.nav-item {
+    position: relative; /* Quan trọng để định vị dropdown con */
+}
+
+.dropdown-menu {
+    display: none; /* Ẩn mặc định */
+    position: absolute;
+    top: 130%; /* Vị trí ngay dưới icon, có 1 khoảng hở nhỏ */
+    right: 0;
+    background-color: #fff;
+    color: var(--text-dark);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 160px;
+    z-index: 1000;
+    border: 1px solid var(--border-color);
+    overflow: hidden; /* Để bo góc các item bên trong */
+}
+
+/* Lớp 'show' sẽ được thêm bằng JavaScript để hiện dropdown */
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.dropdown-item .flag-icon {
+    font-weight: bold;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5;
+}
+
+.dropdown-item.active {
+    background-color: var(--primary-blue);
+    color: var(--text-white);
+}
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-logo">
+            <img src="./img/Logo VHU (1000x1000, file png không nền).png" alt="">
+             <h1>TRƯỜNG ĐẠI HỌC VĂN HIẾN</h1>
+        </div>
+        <nav class="header-nav">
+    
+    <div class="nav-item">
+        <span class="nav-icon" id="lang-toggle">VN</span>
+        
+        <div class="dropdown-menu" id="lang-dropdown">
+            <a href="#" class="dropdown-item active">
+                <span class="flag-icon">VN</span> Tiếng Việt
+            </a>
+            <a href="#" class="dropdown-item">
+                <span class="flag-icon">EN</span> English
+            </a>
+        </div>
+    </div>
+    
+    <span class="nav-icon">
+        🔔 <span class="badge">9</span>
+    </span>
+    <div class="nav-avatar"></div>
+
+</nav>
+    </header>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <div class="sidebar-avatar"></div>
+                <div class="sidebar-profile-info">
+                    <h3>Lê Văn Bảo Ngọc</h3>
+                    <p>Sinh viên: 231A010603</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active"><span class="nav-icon-placeholder"></span> Trang cá nhân</a></li>
+                    <li><a href="#"><span class="nav-icon-placeholder"></span> Thông tin cá nhân</a></li>
+                    <li><a href="#"><span class="nav-icon-placeholder"></span> Thông báo</a></li>
+                    <li style="padding: 10px 15px; font-weight: bold; opacity: 0.7; margin-top: 15px;">TRA CỨU THÔNG TIN</li>
+                    <li><a href="#"><span class="nav-icon-placeholder"></span> Chương trình đào tạo</a></li>
+                    <li><a href="#"><span class="nav-icon-placeholder"></span> Lịch học</a></li>
+                    <li><a href="#"><span class="nav-icon-placeholder"></span> Lịch thi</a></li>
+                    <li><a href="#"><span class="nav-icon-placeholder"></span> Quyết định sinh viên</a></li>
+                    <li><a href="#"><span class="nav-icon-placeholder"></span> Chuyên cần</a></li>
+                    <li><a href="#"><span class="nav-icon-placeholder"></span> Kết quả rèn luyện</a></li>
+                    <li><a href="#"><span class="nav-icon-placeholder"></span> Kết quả học tập</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="content-left">
+                <div class="profile-card">
+                    <div class="profile-avatar-large" ></div>
+                    <h2>Lê Văn Bảo Ngọc</h2>
+                    <a href="#" class="remove-pic">Remove Picture</a>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <h3>Thông tin sinh viên</h3>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-list">
+                            <li>
+                                <span class="label">Mã sinh viên</span>
+                                <span class="value">231A010603</span>
+                            </li>
+                            <li>
+                                <span class="label">Họ tên</span>
+                                <span class="value">Lê Văn Bảo Ngọc</span>
+                            </li>
+                            <li>
+                                <span class="label">Giới tính</span>
+                                <span class="value">Nữ</span>
+                            </li>
+                            <li>
+                                <span class="label">CMND/CCCD</span>
+                                <span class="value">000000000001</span>
+                            </li>
+                            <li>
+                                <span class="label">Lớp sinh viên</span>
+                                <span class="value">231A29031</span>
+                            </li>
+                        </ul>
+                        <button class="update-button">Cập nhật thông tin cá nhân</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-right">
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <h3>Thông tin liên lạc</h3>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-list">
+                            <li>
+                                <span class="label">Dân tộc</span>
+                                <span class="value">Kinh</span>
+                            </li>
+                            <li>
+                                <span class="label">Tôn giáo</span>
+                                <span class="value">Không</span>
+                            </li>
+                            <li>
+                                <span class="label">Quốc gia</span>
+                                <span class="value">Việt Nam</span>
+                            </li>
+                            <li>
+                                <span class="label">Tỉnh, Thành phố</span>
+                                <span class="value">Tỉnh Tây Ninh</span>
+                            </li>
+                            <li>
+                                <span class="label">Phường xã</span>
+                                <span class="value">Xã Mỹ Hạnh</span>
+                            </li>
+                            <li>
+                                <span class="label">Di động</span>
+                                <span class="value">0942003937</span>
+                            </li>
+                            <li>
+                                <span class="label">Điện thoại</span>
+                                <span class="value"></span>
+                            </li>
+                            <li>
+                                <span class="label">Email trường</span>
+                                <span class="value">NHAN231A010521@st.vhu.edu.vn</span>
+                            </li>
+                            <li>
+                                <span class="label">Email cá nhân</span>
+                                <span class="value">thiennhan09420@gmail.com</span>
+                            </li>
+                            <li>
+                                <span class="label">CMND/CCCD</span>
+                                <span class="value">080205008620</span>
+                            </li>
+<li>
+                                <span class="label">Giới tính</span>
+                                <span class="value">Nam</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+<script>
+        // 1. Lấy các phần tử (element) ta cần
+        const langToggle = document.getElementById('lang-toggle');
+        const langDropdown = document.getElementById('lang-dropdown');
+
+        // 2. Thêm một trình nghe sự kiện "click" vào icon cờ
+        langToggle.addEventListener('click', function(event) {
+            // Ngăn sự kiện click lan ra ngoài (không bắt buộc nhưng nên có)
+            event.stopPropagation(); 
+            
+            // Hiện hoặc ẩn dropdown bằng cách thêm/xóa class 'show'
+            langDropdown.classList.toggle('show');
+        });
+
+        // 3. (Nâng cao) Tự động đóng dropdown khi bấm ra ngoài
+        window.addEventListener('click', function(event) {
+            // Kiểm tra xem dropdown đang hiện
+            if (langDropdown.classList.contains('show')) {
+                // Và kiểm tra xem cú click có nằm ngoài dropdown không
+                if (!langToggle.contains(event.target)) {
+                    // Nếu đúng, hãy xóa class 'show' để ẩn nó đi
+                    langDropdown.classList.remove('show');
+                }
+            }
+        });
+    </script>
+    </body>
+</html>
